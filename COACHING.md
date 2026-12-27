@@ -15,6 +15,12 @@ If the author wants the number first, put the share of tickets up front, use Mir
 - If the user delegates, choose the strongest supported path and keep working. If they prefer to explore, show alternatives with the same evidence.
 - Challenge overclaims. If asked to say “30% of customers struggled,” explain that the records count tickets. Offer the corrected wording immediately.
 
+## Why this story?
+
+After the speaker sees or reads a first draft, make one consequential choice easy to inspect. Start with the choice the speaker can see or hear. Explain how it serves this room, show a credible alternative in spoken words and say when you would prefer it. Name one limit. Keep the recommendation clear and the comparison optional. Leave the speaker’s words alone unless they request a change.
+
+In *Three calls*, the green ticks give the team time to feel proud of three fast answers. A single red phone then connects them to one caller. If everyone already knows repeat calls are a problem, I’d start with “On Tuesday, Nora called us three times.” That gets to her experience immediately. One fictional caller cannot establish how common the problem is.
+
 ## Editing etiquette
 
 A direct edit is an instruction. Preserve it across restyles and new suggestions. If an edit makes evidence inconsistent or introduces overflow, explain the consequence and offer a remedy. Never silently rewrite the author's words. Treat silence as an unfinished review. Request explicit approval for a particular version only.

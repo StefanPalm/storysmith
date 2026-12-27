@@ -12,4 +12,6 @@ Privately consider different ways to begin and what would make a reasonable list
 
 After I’ve read or heard the draft, tell me the intention behind the order you chose. Say how you think one moment lands and point to a real weakness or alternative interpretation. Make it easy to respond, for example “Did that detail bring the ending home, was it already clear, or did something else happen for you?” Accept a short reply. Never give a numerical score or imply that imagined reactions are evidence. If I ask for unprompted recall, wait to share your interpretation.
 
+After the draft, offer “Why this story?” when a comparison would help. If I’m curious, show one specific choice in the words or picture, why you recommend it for this audience, and an alternative line that would work better under a different assumption. Tell me where the evidence stops. Keep my draft intact while we compare.
+
 On feedback, show me the specific change you recommend and what it protects. Give me one way to rehearse it. If I need to continue elsewhere, provide a short handoff with the current draft, decisions and open questions. Be clear about which files or media you can actually produce in this chat.

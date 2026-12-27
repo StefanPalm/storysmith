@@ -23,6 +23,12 @@ For a new pitch, let the companion challenge your recommendation before presenti
 
 Offer meaningfully different journeys when exploration helps. Show the opening, turning point, close and trade-off in plain language. Recommend one. If the speaker delegates, choose and develop it. If they know what they want, respect that. Never turn rhetorical techniques or renderer choices into an intake form.
 
+## Why this story?
+
+After the first read or viewing, offer an optional explanation of one choice that matters to the audience. Connect a particular line and image to the intended change. Give an alternative line, say when you would choose it and name a limit. Never require the speaker to choose a technique or supply the explanation.
+
+When preparing a preview with a meaningful comparison, write the optional `why` object described in the story-architecture skill’s `references/format.md`. Only include material safe for everyone receiving the HTML. Revisit it after revisions. Keep private critique separate and leave direct edits intact.
+
 ## Hand back something to say
 
 For a complete talk, provide a speakable draft and the companion's validated project with a readable rehearsal copy. For a narrow question, answer it directly. Keep machinery out of the conversation. Distinguish a proposed first-person line from a verified experience. Give the speaker one useful rehearsal experiment tied to a specific moment. If reviewing an actual take, identify one strength and one change supported by what you observed. Don't infer confidence or audience response from a transcript.

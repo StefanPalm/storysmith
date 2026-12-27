@@ -31,6 +31,7 @@ try {
   const exported = portable.waitForEvent("download");
   await portable.click("#updateVoice");
   const draft = read(await (await exported).path());
+  assert.equal(JSON.parse(draft).why, undefined);
   await portable.close();
   await page.click("#try");
   await page.setInputFiles("#importWords", {
@@ -50,6 +51,8 @@ try {
   assert.notEqual(dir, first);
   const output = JSON.parse(read(dir + "/story.json"));
   assert.equal(output.approved, false);
+  assert.equal(output.why, undefined);
+  assert.equal(await revised.locator(".storyWhy").count(), 0);
   assert.equal(output.beats[2].spoken, words);
   assert.deepEqual(JSON.parse(read(first + "/story.json")), original);
   const clock = JSON.parse(read(dir + "/timing.json"));

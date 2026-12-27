@@ -70,7 +70,7 @@ textarea{width:100%;padding:12px;background:#172536;border:1px solid #48627e;col
 <details style="margin-top:18px"><summary>What to listen for</summary><p id="focus"></p></details>
 </aside></main>
 <script>
-const {project,timing,key,thumbs,deliveryInfo}=/*DATA*/, $=id=>document.getElementById(id), v=$('film'), beats=project.beats
+const {project,timing,key,thumbs,deliveryInfo,whyFrames}=/*DATA*/, $=id=>document.getElementById(id), v=$('film'), beats=project.beats
 let edits=beats.map(b=>b.spoken),live=false,i=0,mode='full'
 try{const old=JSON.parse(localStorage.getItem(key));if(old?.length===beats.length)edits=old}catch{}
 $('title').textContent=deliveryInfo||project.title
@@ -140,8 +140,9 @@ try{localStorage.setItem(key,JSON.stringify(edits));$('status').textContent='Sav
 $('export').onclick=()=>{
 if(edits.some(s=>!s.trim())){$('status').textContent='Add words to each moment first.';return}
 const draft=structuredClone(project);draft.approved=false
-draft.beats.forEach((b,j)=>{if(b.spoken!==edits[j]){b.spoken=edits[j];draft.open.push('Review sources, cue and visual timing for revised beat '+b.id)}})
+draft.beats.forEach((b,j)=>{if(b.spoken!==edits[j]){delete draft.why;b.spoken=edits[j];draft.open.push('Review sources, cue and visual timing for revised beat '+b.id)}})
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}));a.download='revised-story.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+/*WHY*/
 /*NARRATION*/
 /*REHEARSAL*/
 /*DELIVERY*/

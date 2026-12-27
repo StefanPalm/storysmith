@@ -23,3 +23,25 @@ Use JSON. All strings below carry meaningful content. Use stable short IDs witho
 Develop the chosen route into beats. Use a short memory cue, an actionable delivery suggestion, a visual direction and the intended effect. Include only real prerequisites in dependsOn. Pause is deliberate silence in seconds. Use open for unresolved issues and identify assumptions inline. Never mark approved without an explicit decision.
 
 Run node scripts/check.mjs /absolute/path/story.json /absolute/path/rehearse.md /absolute/path/talk.md from the story-architecture skill. The optional output paths create a rehearsal copy and a speech-only copy. Omit both to check without writing. Existing files are protected. Use a new directory for revisions. Estimate timing at 135 words per minute plus pauses for English. For other speaking rates supply WPM in the environment. Verify by rehearsal, especially for languages without space-delimited words.
+
+## Optional comparison for the recorded story
+
+When one decision is worth showing, the coach can include this top-level field in the story. Omit it when there is no helpful alternative. The speaker supplies nothing.
+
+```json
+"why": {
+  "question": "When should we name Nora?",
+  "original": {
+    "beat": "call0",
+    "reason": "The green ticks let the team see three quick answers before they meet one caller."
+  },
+  "alternative": {
+    "beat": "call1",
+    "line": "On Tuesday, Nora called us three times.",
+    "reason": "If everyone already knows repeat calls are a problem, lead with the phone to get to Nora sooner."
+  },
+  "limit": "One fictional customer cannot tell us how often this happens."
+}
+```
+
+Both beat IDs must exist. The player takes the original words from the first referenced beat and shows a still from each named scene. Choose scenes whose closing frames support the comparison. The alternative is illustrative and never applied automatically. Use plain text safe for sharing. Review these fields against the audience, intended decision, order, words and rendered pictures before packaging. Rebuild or remove the comparison if those change. The revised draft and studio narration flows remove it when spoken words change.

@@ -144,3 +144,20 @@ test("evaluation separates prompted feedback and refuses mixed evidence", () => 
   first.entries[0].cut = "other";
   assert.throws(() => report(plan, films, [first]), /Unknown/);
 });
+
+test("explanation is optional and requires a complete, grounded comparison", () => {
+  const older = sample();
+  delete older.why;
+  check(older);
+  for (const mutate of [
+    (s) => (s.why = null),
+    (s) => (s.why.original.beat = "missing"),
+    (s) => (s.why.alternative.beat = "missing"),
+    (s) => (s.why.alternative.line = " "),
+    (s) => delete s.why.limit,
+  ]) {
+    const s = sample();
+    mutate(s);
+    assert.throws(() => check(s), /why/);
+  }
+});

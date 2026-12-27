@@ -45,3 +45,9 @@ The preview is for story decisions. Record which moments work, where attention d
 In rehearsal, click any scene thumbnail to start that moment. The gold border marks the current scene. The fill below each image follows playback position. On small screens the strip scrolls horizontally. It navigates without rearranging the argument.
 
 For preview production, optional top-level story fields previewSpeed (0.5–1.5, default 0.78) and previewGap (0–2 seconds, default 0.4) control the scratch voice. Deliberate pauses belong to the beats. Three calls uses 0.92 and 0.28.
+
+## Why this story?
+
+Finish playback or expand the original narration to reveal this optional comparison in Watch. See how one change in the opening, wording or picture could affect the audience. The comparison uses stills and text. It leaves the recording and speaking notes untouched.
+
+The player only shows this section for stories with a [reviewed comparison](../skills/story-architecture/references/format.md#optional-comparison-for-the-recorded-story). It describes the original recording even after you edit your notes. Saving a revised script or updating narration drops the old explanation from the new version. Ask the coach to review the new story for a fresh comparison. The panel stays out of rehearsal, recordings and PowerPoint notes. The HTML contains the story data, including collapsed text, so check it before sharing.

@@ -21,6 +21,7 @@ export function revise(project, words) {
   draft.approved = false;
   draft.beats.forEach((b, j) => {
     if (b.spoken === words[j]) return;
+    delete draft.why;
     b.spoken = words[j];
     const flag =
       "Review sources, cue and visual timing for revised beat " + b.id;

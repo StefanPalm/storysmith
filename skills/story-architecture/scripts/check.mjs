@@ -53,7 +53,16 @@ export function check(s, wpm = 135) {
     "Unknown route",
   );
   const sources = group("sources", "locator evidence limit");
-  group("beats", "chapter spoken cue visual delivery effect");
+  const beatIds = group("beats", "chapter spoken cue visual delivery effect");
+  if (s.why !== undefined) {
+    fields(s.why, "question limit", "why");
+    for (const kind of ["original", "alternative"]) {
+      const entry = s.why[kind];
+      fields(entry, "beat reason", "why." + kind);
+      requireThat(beatIds.has(entry.beat), "Unknown why beat " + entry.beat);
+    }
+    fields(s.why.alternative, "line", "why.alternative");
+  }
   const seen = new Set();
   let time = 0;
   for (const b of s.beats) {

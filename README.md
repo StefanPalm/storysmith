@@ -12,6 +12,8 @@
 2. Select **Rehearse the story**. The narration goes quiet. Try Nora’s line in your own words. Change the text beside the picture.
 3. Choose **Deliver** and download the PowerPoint. Look in the speaker notes on slide four for your words. You can also save the narrated example or record your own take.
 
+Curious about the opening? Finish the film or open its transcript, then expand **Why this story?** Compare the three green ticks with a different opening that names Nora immediately. You can try both without changing your script.
+
 The fictional example works offline with synthetic narration. To hear your own wording, choose **Save draft for narration**. In the [local studio](preview/README.md#hear-your-edits), import the draft and choose **Update narration**. A new copy opens at the first changed scene. The standalone file keeps its original soundtrack. [Read the transcript](launch/transcript.md).
 
 ## Try your own story

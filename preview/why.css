@@ -1,0 +1,46 @@
+.storyWhy {
+  border-block: 1px solid #ffffff24;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.storyWhy summary {
+  color: #ffd297;
+  font-size: 16px;
+  padding: 14px 0;
+}
+.whyBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 24px;
+  padding: 4px 0 20px;
+}
+.whyBody img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 8px;
+}
+.whyBody h3 {
+  font: normal 28px Georgia;
+  margin: 0 0 10px;
+}
+.whyBody blockquote {
+  margin: 12px 0;
+  font: 21px/1.35 Georgia;
+}
+.storyWhy .whyBody p,
+#welcome .whyBody p {
+  margin: 10px 0 16px;
+  color: #c6d3db;
+}
+.storyWhy .whyLimit {
+  padding: 0 0 16px;
+  color: #b1bfcb;
+}
+@media (max-width: 700px) {
+  .whyBody {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

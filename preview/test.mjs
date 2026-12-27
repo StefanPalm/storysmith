@@ -12,9 +12,7 @@ try {
   p.on("pageerror", (e) => errors.push(e.message));
   p.setDefaultTimeout(5000);
   await p.context().setOffline(true);
-  await p.goto(
-    new URL("../build/calls/StorySmith.html", import.meta.url).href,
-  );
+  await p.goto(new URL("../build/calls/StorySmith.html", import.meta.url).href);
   await p.evaluate(() => document.querySelector("video").play());
   await p.waitForFunction(
     () => document.querySelector("video").currentTime > 0.15,
@@ -23,7 +21,14 @@ try {
     (t) => (document.querySelector("video").currentTime = t),
     times[3].start + 1,
   );
+  const note = p.locator("#view .storyWhy");
+  assert(!(await note.isVisible()));
+  await p.getByText("Read the original narration", { exact: true }).click();
+  await note.locator("summary").click();
+  await note.locator("button").click();
+  assert(await p.evaluate(() => document.querySelector("video").paused));
   await p.click("#here");
+  assert(!(await note.isVisible()));
   assert.equal(await p.textContent("#chapter"), "The question");
   await p.click("#hold");
   await p.click("#short");
@@ -64,6 +69,7 @@ try {
   ]);
   const s = JSON.parse(await fs.readFile(await file.path()));
   check(s);
+  assert.equal(s.why, undefined);
   assert.equal(s.approved, false);
   assert.equal(s.beats[3].spoken, "What do you ask the people on the line?");
   assert(s.open.at(-1).includes("call3"));

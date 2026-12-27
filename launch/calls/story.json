@@ -10,6 +10,19 @@
   "targetSeconds": 40,
   "choice": "listen",
   "reason": "Let the room hear a familiar measure from the other end of the line.",
+  "why": {
+    "question": "When should we name Nora?",
+    "original": {
+      "beat": "call0",
+      "reason": "I’d let the team see three green ticks before they see one red phone. They have a moment to feel proud of the speed. When the same name comes up three times, they can ask for themselves whether we solved her problem."
+    },
+    "alternative": {
+      "beat": "call1",
+      "line": "On Tuesday, Nora called us three times. Each call took less than a minute.",
+      "reason": "I’d open on the phone if the team already knows repeat calls are a problem. Naming Nora first gets straight to her experience and avoids making the team feel caught out."
+    },
+    "limit": "One fictional customer gives us a question to investigate. Only real call records can tell us how often it happens."
+  },
   "previewSpeed": 0.92,
   "previewGap": 0.28,
   "routes": [

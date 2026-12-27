@@ -22,6 +22,7 @@ document.body.classList.add('introMode')
 document.title='StorySmith · Three calls'
 const introMovie=document.getElementById('introMovie')
 document.getElementById('copy').innerText=SCRIPT_TEXT
+addStoryWhy(introMovie,document.getElementById('copy'))
 introMovie.onended=()=>{
  document.getElementById('line').textContent='Now it’s your turn.'
  document.getElementById('help').textContent='Try a different line for Nora. Say it out loud, then choose Deliver to see it in your PowerPoint notes.'

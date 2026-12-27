@@ -18,27 +18,40 @@ if (
   )
 )
   throw Error("Stale narration");
-const key = createHash("sha256").update(JSON.stringify(project)).digest("hex");
+// Updating an explanation must not orphan existing speaking notes.
+const { why, ...draft } = project;
+const key = createHash("sha256").update(JSON.stringify(draft)).digest("hex");
 // Choose a frame early enough to avoid revealing the punchline.
-const thumbs = timing.map(({ start, seconds }) =>
+const frame = (time, width) =>
   execFileSync("ffmpeg", [
     "-v",
     "error",
     "-ss",
-    String(start + seconds * 0.39),
+    String(time),
     "-i",
     movie,
     "-frames:v",
     "1",
     "-vf",
-    "scale=272:-2",
+    "scale=" + width + ":-2",
     "-f",
     "image2pipe",
     "-c:v",
     "mjpeg",
     "pipe:1",
-  ]).toString("base64"),
+  ]).toString("base64");
+const thumbs = timing.map(({ start, seconds }) =>
+  frame(start + seconds * 0.39, 272),
 );
+const whyFrames =
+  why &&
+  [why.original, why.alternative].map(({ beat }) => {
+    const { start, seconds } =
+      timing[project.beats.findIndex((b) => b.id === beat)];
+    const picture = frame(start + seconds - Math.min(0.6, seconds / 2), 640);
+    if (!picture) throw Error("Missing explanation frame for " + beat);
+    return picture;
+  });
 if (thumbs.some((x) => !x)) throw Error("Missing scene thumbnail");
 let template = read("preview/player.html");
 if (delivery) {
@@ -107,6 +120,8 @@ if (delivery) {
     .replace("The preview is muted", "The film is muted");
 }
 const html = template
+  .replace("</style>", () => read("preview/why.css") + "</style>")
+  .replace("/*WHY*/", () => read("preview/why.js"))
   .replace("/*NARRATION*/", () => read("preview/narration.js"))
   .replace(
     "/*REHEARSAL*/",
@@ -118,6 +133,7 @@ const html = template
       timing,
       key,
       thumbs,
+      whyFrames,
       deliveryInfo: delivery?.name,
     }).replaceAll("<", "\\u003c"),
   )

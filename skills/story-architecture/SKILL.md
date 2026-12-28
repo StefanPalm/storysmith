@@ -15,6 +15,6 @@ Check each factual assertion against the material. Track the population, denomin
 
 Draft in the speaker's register. Read the words for breath and rhythm. A visual can show something the listener cannot hear. Hold or blank the screen when attention belongs to the speaker. Do not copy the spoken script onto slides. Make delivery cues optional and specific. Write audience reactions as intentions.
 
-For file deliverables read references/format.md. Write story.json into a fresh user project directory. Run the included Node script against it to validate and produce a rehearsal copy. Read the output and check the actual argument, sources, timing and ending yourself. A passing script only confirms structure. For critique without file creation, apply the same reasoning in prose.
+For file deliverables read references/format.md. Write story.json into a fresh user project directory. Run the included Node script against it to validate and produce a rehearsal copy. Add alternative lines to the beats where a choice matters. Read the output and check the actual argument, sources, timing and ending yourself. A passing script only confirms structure. For critique without file creation, apply the same reasoning in prose.
 
 Before releasing a preview check the promises made by visual emphasis and spoken details. For listener feedback and revision trials use references/evaluation.md.

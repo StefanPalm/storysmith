@@ -10,4 +10,5 @@ node launch/studio.mjs
 uv run --python 3.12 --with soundfile --with numpy python launch/mix.py
 node launch/render.mjs
 node launch/bundle.mjs
+node preview/studio.mjs --file demo/Three-calls-playback.html
 node launch/test.mjs

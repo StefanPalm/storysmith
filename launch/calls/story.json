@@ -49,7 +49,17 @@
       "effect": "Let speed sound like success.",
       "pause": 1.1,
       "sources": [],
-      "dependsOn": []
+      "dependsOn": [],
+      "options": [
+        {
+          "label": "Proud of the team",
+          "spoken": "On Tuesday, we did what we’re good at. Three calls, each one under a minute."
+        },
+        {
+          "label": "Shorter",
+          "spoken": "Three calls on Tuesday. Each one under a minute."
+        }
+      ]
     },
     {
       "id": "call1",
@@ -63,6 +73,16 @@
       "sources": [],
       "dependsOn": [
         "call0"
+      ],
+      "options": [
+        {
+          "label": "Make her a person",
+          "spoken": "One person made all three calls. Her name is Nora."
+        },
+        {
+          "label": "Shorter",
+          "spoken": "All three were from Nora."
+        }
       ]
     },
     {
@@ -77,6 +97,16 @@
       "sources": [],
       "dependsOn": [
         "call1"
+      ],
+      "options": [
+        {
+          "label": "Gentler on the team",
+          "spoken": "We were quick every time. Nora still spent all afternoon."
+        },
+        {
+          "label": "More direct",
+          "spoken": "Under three minutes for us. All afternoon for Nora."
+        }
       ]
     },
     {
@@ -91,6 +121,16 @@
       "sources": [],
       "dependsOn": [
         "call2"
+      ],
+      "options": [
+        {
+          "label": "A smaller ask",
+          "spoken": "Let’s each listen to one call this week. Then let’s ask one question. Did they have to call again?"
+        },
+        {
+          "label": "From Nora’s side",
+          "spoken": "This week, let’s listen to ten repeat calls. And let’s ask what Nora would ask. Will I have to call again?"
+        }
       ]
     }
   ]

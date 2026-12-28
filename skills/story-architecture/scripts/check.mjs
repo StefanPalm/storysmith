@@ -10,6 +10,7 @@ function fields(obj, list, label) {
       label + " needs " + key,
     );
 }
+const plain = (words) => words.trim().replace(/\s+/g, " ");
 export function check(s, wpm = 135) {
   requireThat(
     s?.version === 1 && typeof s.approved === "boolean",
@@ -78,6 +79,18 @@ export function check(s, wpm = 135) {
       Number.isFinite(b.pause) && b.pause >= 0,
       b.id + " needs a nonnegative pause",
     );
+    if (b.options !== undefined) {
+      requireThat(
+        Array.isArray(b.options) && b.options.length && b.options.length <= 3,
+        b.id + " needs one to three options",
+      );
+      const said = new Set([plain(b.spoken)]);
+      for (const o of b.options) {
+        fields(o, "label spoken", b.id + " option");
+        requireThat(!said.has(plain(o.spoken)), b.id + " repeats an option");
+        said.add(plain(o.spoken));
+      }
+    }
     seen.add(b.id);
     time += (60 * b.spoken.trim().split(/\s+/).length) / wpm + b.pause;
   }

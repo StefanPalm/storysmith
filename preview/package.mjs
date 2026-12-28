@@ -18,8 +18,11 @@ if (
   )
 )
   throw Error("Stale narration");
-// Updating an explanation must not orphan existing speaking notes.
-const { why, ...draft } = project;
+// Updating an explanation or a suggested line must not orphan existing speaking notes.
+const { why, ...draft } = {
+  ...project,
+  beats: project.beats.map(({ options, ...beat }) => beat),
+};
 const key = createHash("sha256").update(JSON.stringify(draft)).digest("hex");
 // Choose a frame early enough to avoid revealing the punchline.
 const frame = (time, width) =>
@@ -122,7 +125,6 @@ if (delivery) {
 const html = template
   .replace("</style>", () => read("preview/why.css") + "</style>")
   .replace("/*WHY*/", () => read("preview/why.js"))
-  .replace("/*NARRATION*/", () => read("preview/narration.js"))
   .replace(
     "/*REHEARSAL*/",
     () => read("rehearsal/coach.js") + "\n" + read("rehearsal/session.js"),

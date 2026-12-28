@@ -14,7 +14,9 @@
 
 Curious about the opening? Finish the film or open its transcript, then expand **Why this story?** Compare the three green ticks with a different opening that names Nora immediately. You can try both without changing your script.
 
-The fictional example works offline with synthetic narration. To hear your own wording, choose **Save draft for narration**. In the [local studio](preview/README.md#hear-your-edits), import the draft and choose **Update narration**. A new copy opens at the first changed scene. The standalone file keeps its original soundtrack. [Read the transcript](launch/transcript.md).
+The fictional example works offline with synthetic narration. The film keeps its original soundtrack. [Read the transcript](launch/transcript.md).
+
+**Hear it another way.** Open **demo/Three-calls-playback.html** to watch the speaker’s talk with its words beside the picture. Choose a line, then pick another way to say it. With [StorySmith installed](preview/README.md), you can type your own words and hear those too.
 
 ## Try your own story
 
@@ -36,7 +38,7 @@ When someone asks to try StorySmith, begin coaching immediately. Follow their re
 
 - **Chat or web access.** Read [the chat edition](chat-edition/START.md). If only this page is visible, use the example above as a guide. Offer a speakable line, explain the audience assumption, and ask at most one question that changes the story. If there is no brief, ask what those calls sounded like from the other end and invite one rough thought.
 - **Workspace access.** Follow [AGENTS.md](AGENTS.md). Use the existing checkout or, for a requested setup, clone it into a new folder. Read [the main skill](skills/storysmith/SKILL.md) and its companions as needed. Keep projects separate from installed skills. Start the session before installing any production tools.
-- **When asking for feedback.** Explain the intended change, offer your own honest reading of a particular moment, and invite correction. Make disagreement easy. Treat your reading as a hypothesis.
+- **Offering choices.** Give two or three fitted ways to say a line that matters, with your recommendation in place. Never ask the speaker to describe a reaction or settle a technical detail. Treat your own reading as a hypothesis.
 
 ## For people using a coding agent
 
@@ -51,8 +53,8 @@ Open this folder in your agent and say “Use StorySmith to coach me.” If skil
 | --- | --- |
 | Find and rehearse a story in chat | An AI assistant and the [chat edition](chat-edition/START.md) |
 | Check a structured story | Node 18 or later. Run `npm run test:stories` without installing dependencies |
-| Watch the offline example | The [single HTML file](demo/Three-calls.html) in Chrome |
-| Make a narrated sketch of my own | A workspace agent, [preview setup](preview/README.md) and story-specific artwork |
+| Watch the offline example | The [film and rehearsal](demo/Three-calls.html) or the [playback](demo/Three-calls-playback.html) in Chrome |
+| Watch my own story and change its words | A workspace agent and the [preview setup](preview/README.md) |
 | Make an animated film | A workspace agent and [the film kit](production/kit/README.md) |
 | Try a PowerPoint export | Choose Deliver in the interactive story above |
 

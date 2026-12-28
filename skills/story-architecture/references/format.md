@@ -24,6 +24,19 @@ Develop the chosen route into beats. Use a short memory cue, an actionable deliv
 
 Run node scripts/check.mjs /absolute/path/story.json /absolute/path/rehearse.md /absolute/path/talk.md from the story-architecture skill. The optional output paths create a rehearsal copy and a speech-only copy. Omit both to check without writing. Existing files are protected. Use a new directory for revisions. Estimate timing at 135 words per minute plus pauses for English. For other speaking rates supply WPM in the environment. Verify by rehearsal, especially for languages without space-delimited words.
 
+## Optional alternative lines
+
+A beat can offer the speaker one to three other ways to say it. Two is usually right, and only for beats where the choice matters. The playback shows them beside the picture with `spoken` as the recommended line.
+
+```json
+"options": [
+  { "label": "Gentler on the team", "spoken": "We were quick every time. Nora still spent all afternoon." },
+  { "label": "More direct", "spoken": "Under three minutes for us. All afternoon for Nora." }
+]
+```
+
+Label each line by what it changes for the listener, in plain words. Every line must be supported by the beat’s sources, make sense between its neighbours and suit the same picture. Avoid near-copies. The checker rejects empty or repeated lines. It cannot tell whether an alternative is true or worth hearing.
+
 ## Optional comparison for the recorded story
 
 When one decision is worth showing, the coach can include this top-level field in the story. Omit it when there is no helpful alternative. The speaker supplies nothing.
@@ -44,4 +57,4 @@ When one decision is worth showing, the coach can include this top-level field i
 }
 ```
 
-Both beat IDs must exist. The player takes the original words from the first referenced beat and shows a still from each named scene. Choose scenes whose closing frames support the comparison. The alternative is illustrative and never applied automatically. Use plain text safe for sharing. Review these fields against the audience, intended decision, order, words and rendered pictures before packaging. Rebuild or remove the comparison if those change. The revised draft and studio narration flows remove it when spoken words change.
+Both beat IDs must exist. The player takes the original words from the first referenced beat and shows a still from each named scene. Choose scenes whose closing frames support the comparison. The alternative is illustrative and never applied automatically. Use plain text safe for sharing. Review these fields against the audience, intended decision, order, words and rendered pictures before packaging. Rebuild or remove the comparison if those change. Revised drafts and the playback remove it when spoken words change.

@@ -15,7 +15,7 @@ gap = float(story.get("previewGap", .4))
 if not (.5 <= speed <= 1.5 and 0 <= gap <= 2):
     raise ValueError("Check previewSpeed and previewGap")
 rate = 24000
-cache = dest.parent / "voice-cache"
+cache = Path(os.getenv("VOICE_CACHE", dest.parent/"voice-cache"))
 cache.mkdir(parents=True, exist_ok=True)
 timing = []
 with sf.SoundFile(dest/"track.wav","w",rate,1) as out:

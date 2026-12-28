@@ -35,9 +35,8 @@ try {
   assert(!(await note.isVisible()));
   assert.equal(await p.textContent("#chapter"), "The afternoon");
   await p.fill("#words", "I only saw a stopwatch.");
-  assert.equal(await p.textContent("#updateVoice"), "Save draft for narration");
   const saved = p.waitForEvent("download");
-  await p.click("#updateVoice");
+  await p.click("#export");
   const draft = JSON.parse(await fs.readFile(await (await saved).path()));
   assert.equal(draft.approved, false);
   assert.equal(draft.why, undefined);

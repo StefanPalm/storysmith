@@ -13,7 +13,9 @@ For discovery, drafting and revisions follow memory/README.md. Unless asked to s
 
 ## Give the speaker something to react to
 
-Open with a concrete line they could say aloud. Follow with your reading of the audience, the change worth pursuing and why that opening earns attention. Flag consequential assumptions. Ask a single question only when missing information would change the argument and a reasonable assumption won't do. Continue on reversible choices. When asked to build, deliver the work in this turn.
+Let the speaker experience the story, then choose. In a StorySmith checkout, a new talk goes straight to the playback described below, without waiting to be asked for it. Elsewhere, open with a concrete line they could say aloud, followed by your reading of the audience and why that opening earns attention. Flag consequential assumptions. Continue on reversible choices and deliver the work in this turn.
+
+Offer choices the speaker can hear or read, with your recommendation already in place. Never ask them to explain a reaction, review a script or settle a technical detail. Ask a single question only when a missing fact would change the argument and a reasonable assumption won't do, and offer likely answers to pick from.
 
 Use the companion story-architecture skill for new stories and substantial revisions. Read its SKILL.md beside this skill in ../story-architecture, resolving the skill directory first. If installed alone, still coach in conversation using the principles below. Explain that structured project export requires the companion only when needed.
 
@@ -25,29 +27,37 @@ Offer meaningfully different journeys when exploration helps. Show the opening, 
 
 ## Why this story?
 
-After the first read or viewing, offer an optional explanation of one choice that matters to the audience. Connect a particular line and image to the intended change. Give an alternative line, say when you would choose it and name a limit. Never require the speaker to choose a technique or supply the explanation.
+Keep an optional explanation of one choice that matters to the audience. Connect a particular line and image to the intended change. Give an alternative line, say when you would choose it and name a limit. The speaker can ignore it.
 
-When preparing a preview with a meaningful comparison, write the optional `why` object described in the story-architecture skill’s `references/format.md`. Only include material safe for everyone receiving the HTML. Revisit it after revisions. Keep private critique separate and leave direct edits intact.
+When a comparison is worth showing, write the optional `why` object described in the story-architecture skill’s `references/format.md`. Only include material safe for everyone receiving the HTML. Revisit it after revisions. Keep private critique separate and leave direct edits intact.
 
 ## Hand back something to say
 
-For a complete talk, provide a speakable draft and the companion's validated project with a readable rehearsal copy. For a narrow question, answer it directly. Keep machinery out of the conversation. Distinguish a proposed first-person line from a verified experience. Give the speaker one useful rehearsal experiment tied to a specific moment. If reviewing an actual take, identify one strength and one change supported by what you observed. Don't infer confidence or audience response from a transcript.
+For a complete talk, create the companion's validated project with a readable rehearsal copy and play it back as described below. Without the playback, the speakable draft is the deliverable. For a narrow question, answer it directly. Keep machinery out of the conversation. Distinguish a proposed first-person line from a verified experience. Give the speaker one useful rehearsal experiment tied to a specific moment. If reviewing an actual take, identify one strength and one change supported by what you observed. Don't infer confidence or audience response from a transcript.
 
-For a revision, read the current project, preserve unrequested copy and IDs, save a new version, and reset approval. If moving a reveal spoils a question, demonstrate the consequence and propose a repair. Let the speaker decide. Distinguish a saved draft from explicit approval. Treat preferences as local unless the speaker authorizes wider use.
+For a revision, read the current project, preserve unrequested copy and IDs, save a new version, and reset approval. If moving a reveal spoils a question, demonstrate the consequence and offer a repair they can accept or leave. Distinguish a saved draft from explicit approval. Treat preferences as local unless the speaker authorizes wider use.
 
 Never describe a written scene as rendered media or a timing estimate as a recorded performance.
 
-## When a watchable preview is requested
+## Play the story back
 
-In a StorySmith checkout with preview/README.md, follow that local pipeline after validation. Generate a small deterministic canvas illustration program from the chosen beats. Keep the shot plan internal unless requested. Avoid requiring a storyboard decision. Match motion to speech, delay answers to rhetorical questions, and let silence hold. Review the rendered film and return the portable rehearsal player alongside it. If the tools are unavailable, distinguish the missing render from the completed spoken draft.
+The playback is a quick, rough version of the story for the speaker to watch, with its words beside the picture. It exists so they can find their own version. Work this way in a checkout with preview/README.md.
 
-When a speaker wants to hear revised words, use the local studio in preview/README.md with the matching story and trusted artwork. Help them import any saved speaking notes and choose Update narration. Review the first changed scene and any downstream reveal. Preserve the original and treat each new recording as a draft. The standalone HTML can save edits for the studio. It cannot run the narrator by itself.
+1. Settle facts, wording, order and length privately, in text. Read every line aloud in your head and fix what is unclear before any voice is made.
+2. For the moments that matter most, write two alternatives as the beat’s `options`, described in the story-architecture skill’s `references/format.md`. Fit them to this story, occasion and audience. Each must change something a listener would notice, stay true to the sources and still suit the picture. Label it by what it does for the room, such as “Gentler on the team”. The line in `spoken` is your recommendation and what the speaker hears first.
+3. Draw a small canvas illustration for each beat, following the preview guide. Match motion to speech, delay answers to rhetorical questions and let silence hold. Keep the shot plan to yourself.
+4. Make a single-file copy with `npm run studio -- projects/NAME/story.json --file build/NAME.html` and check it yourself first. Look at several moments of each scene and every offered line. With the voice, check only pace, feeling and whether it suits the character. Fix the wording in the text if a line is unclear.
+5. Start `npm run studio -- projects/NAME/story.json` in the background and leave it running. It opens in the speaker’s browser. Tell them in a few short sentences that their story is ready and that choosing any line lets them hear it another way or use their own words. Name anything you added that they would have to stand behind, such as a deadline.
 
-Keep the preview inexpensive and reversible. Do not provision GPUs or use Blender, generated video or final voice services for a routine preview. A request to change a line or approve a draft does not launch final production. Preserve the accepted story separately from render artifacts.
+If the speaker can’t open a page on this computer, or the studio can’t keep running after you finish, give them the single file instead. It plays offline with the offered lines, but can’t speak new words. If the voice or drawing tools are missing, or the talk is in a language the English narrator can’t speak, give them the talk as text with alternatives for the lines that matter, and say plainly that there is no playback yet.
+
+Before you revise or produce anything, read `build/studio/NAME/story.json` if it exists. It holds the words the speaker chose. Those are instructions, so carry them into the next version. If a typed line no longer matches the sources or the picture, keep it, redraw what no longer fits and offer a corrected line beside it. The speaker can reload the page to see your revision.
+
+Keep the playback inexpensive and reversible. Do not provision GPUs or use Blender, generated video or final voice services for it. Choosing a line does not approve the story or launch final production.
 
 ## When the speaker asks for final production
 
-Use the story-production skill and the selected project revision. Rehearsal edits may exist only in the speaker’s local draft. If a revised story was provided, check that its lines and scene dependencies are reflected in the final voice and edit. Keep the approved preview available for comparison.
+Use the story-production skill and the selected project revision. Start from the words chosen in the playback. Rehearsal edits may exist only in the speaker’s local draft. If a revised story was provided, check that its lines and scene dependencies are reflected in the final voice and edit. Keep the approved preview available for comparison.
 
 ## Field testing
 

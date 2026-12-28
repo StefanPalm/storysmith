@@ -161,3 +161,25 @@ test("explanation is optional and requires a complete, grounded comparison", () 
     assert.throws(() => check(s), /why/);
   }
 });
+
+test("offered lines need a label and must differ from the original and each other", () => {
+  const plain = sample();
+  for (const b of plain.beats) delete b.options;
+  check(plain);
+  for (const mutate of [
+    (b) => (b.options = []),
+    (b) => delete b.options[0].label,
+    (b) => (b.options[0].spoken = " "),
+    (b) => (b.options[0].spoken = b.spoken + " "),
+    (b) => (b.options[1].spoken = b.options[0].spoken),
+    (b) =>
+      (b.options = [1, 2, 3, 4].map((n) => ({
+        label: "Way " + n,
+        spoken: "Line " + n,
+      }))),
+  ]) {
+    const s = sample();
+    mutate(s.beats[0]);
+    assert.throws(() => check(s), /option/i);
+  }
+});

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>StorySmith</title>
+<style>
+:root{--night:#0c141e;--panel:#152334;--line:#ffffff24;--cream:#ffe9ce;--quiet:#a9b8c5;--warm:#ffd297;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 24px 40px;max-width:1360px;background:var(--night);color:var(--cream);font:16px/1.5 system-ui}
+header{padding:18px 0;font:bold 21px Georgia}header span{color:#ff935a}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:36px;align-items:start}
+#film{position:sticky;top:20px}
+#screen{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#071b26}
+canvas{display:block;width:100%;height:100%}
+#big{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--warm);display:grid;place-items:center;box-shadow:0 6px 30px #0008}
+#big svg{width:34px;height:34px;margin-left:6px}
+.playing #big{display:none}
+#bar{display:flex;gap:5px;margin-top:12px}
+#bar button{flex:1;padding:9px 0}
+#bar i{display:block;height:5px;border-radius:3px;background:linear-gradient(to right,var(--warm) var(--done,0%),#33455a var(--done,0%))}
+h1{margin:0;font:normal 38px/1.1 Georgia;letter-spacing:-.02em}
+#hint{margin:16px 0 8px;color:var(--warm);font-size:14px}
+ol{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--line)}li:last-child{border-bottom:1px solid var(--line)}
+.words{display:block;width:100%;padding:15px 2px;font:20px/1.45 Georgia;color:#c9c5bd}
+.words:hover,.now .words{color:var(--cream)}
+.said{background:#ffd29730;box-shadow:0 0 0 3px #ffd29730;border-radius:2px}
+.choices{padding:14px 0 18px}
+.choice{display:block;width:100%;padding:12px 14px;margin-bottom:8px;border:1px solid var(--line);border-radius:10px;font:18px/1.42 Georgia}
+.choice small{display:block;font:13px/1.4 system-ui;color:var(--quiet);margin-bottom:3px}
+.choice:hover{border-color:var(--warm)}
+.choice[aria-pressed=true]{background:var(--panel);border-color:var(--warm)}
+.choice[aria-pressed=true] small{color:var(--warm)}
+.plain{padding:8px 2px;color:var(--quiet);text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.plain:hover{color:var(--cream)}.plain:disabled{opacity:.5}
+.foot{display:flex;justify-content:space-between}
+textarea{display:block;width:100%;min-height:112px;padding:12px 14px;background:var(--panel);color:inherit;border:1px solid var(--warm);border-radius:10px;font:18px/1.42 Georgia;resize:vertical}
+.go{margin-top:10px;padding:10px 20px;border-radius:22px;background:var(--warm);color:#111922;font-weight:600}
+.go:disabled{opacity:.5}
+#keep{display:flex;gap:22px;min-height:40px;margin-top:4px}
+#note{min-height:22px;margin:4px 0 0;color:var(--quiet);font-size:14px}
+@media(max-width:860px){body{padding:0 16px 32px}main{display:block}#film{top:0;z-index:1;margin-bottom:14px;background:var(--night)}#note{margin:0}.words{font-size:19px}#big{width:64px;height:64px}h1{font-size:32px}}
+</style>
+<header><span>✳</span> StorySmith</header>
+<main>
+<section id="film" aria-label="Your story">
+  <button id="screen" aria-label="Play"><canvas width="1920" height="1080"></canvas>
+    <span id="big"><svg viewBox="0 0 24 24" fill="#111922" aria-hidden="true"><path d="M5 2.5v19l16-9.500z"/></svg></span></button>
+  <div id="bar"></div>
+  <div id="keep" hidden></div>
+  <p id="note" role="status"></p>
+</section>
+<section>
+  <h1></h1>
+  <p id="hint">Choose any line to hear it another way.</p>
+  <ol></ol>
+</section>
+</main>
+<script>/*ART*/</script>
+<script>/*DRAW*/</script>
+<script type="module">
+const story = /*DATA*/, $ = (s) => document.querySelector(s)
+const sound = new Audio(), ink = $('canvas').getContext('2d')
+const live = !story.ready
+let words = story.words, timing = null, open = -1, writing = false, stopAt = Infinity, asked = 0, shown = 0.39
+// Words typed by the person stay on offer after they try something else.
+const own = story.beats.map((b, j) => b.options.some((o) => o.spoken === words[j]) ? '' : words[j])
+
+$('h1').textContent = story.title
+document.title = story.title + ' · StorySmith'
+const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e }
+
+const bars = story.beats.map((b, j) => {
+  const button = make('button'), bar = make('i')
+  button.setAttribute('aria-label', 'Play from ' + b.chapter)
+  button.append(bar); button.onclick = () => play(j); $('#bar').append(button)
+  return bar
+})
+
+const scene = (t) => timing ? Math.max(0, timing.findLastIndex((x) => x.start <= t + 0.001)) : 0
+
+// Each scene has its own piece of sound. Together they make the story.
+function join(parts) {
+  const pcm = parts.map((p) => Uint8Array.from(atob(p.sound), (c) => c.charCodeAt(0)))
+  const size = pcm.reduce((n, p) => n + p.length, 0), head = new DataView(new ArrayBuffer(44))
+  ;[0x52494646, 0x57415645, 0x666d7420, 0x64617461].forEach((v, i) => head.setUint32([0, 8, 12, 36][i], v))
+  head.setUint32(4, 36 + size, true); head.setUint32(16, 16, true)
+  head.setUint16(20, 1, true); head.setUint16(22, 1, true)
+  head.setUint32(24, 24000, true); head.setUint32(28, 48000, true)
+  head.setUint16(32, 2, true); head.setUint16(34, 16, true); head.setUint32(40, size, true)
+  return new Blob([head, ...pcm], { type: 'audio/wav' })
+}
+
+async function ask(path, next) {
+  const res = await fetch(path, { method: 'POST', body: JSON.stringify(next) })
+  if (!res.ok) throw Error(res.status)
+  return res.json()
+}
+const trouble = (e, note) => { $('#note').textContent = e instanceof TypeError ? 'StorySmith has closed. Open it again to carry on.' : note }
+
+async function hear(next) {
+  const turn = ++asked
+  const slow = setTimeout(() => { $('#note').textContent = 'Getting the voice ready…' }, 350)
+  try {
+    const parts = live ? await ask('/hear', next) : next.map((w, j) => story.ready[j][w])
+    if (turn !== asked) return false
+    URL.revokeObjectURL(sound.src)
+    sound.src = URL.createObjectURL(join(parts))
+    let start = 0
+    timing = parts.map(({ seconds, lines }) => { start += seconds; return { start: start - seconds, seconds, lines } })
+    words = next
+    $('#note').textContent = ''
+    finish()
+    return true
+  } catch (e) {
+    if (turn === asked) trouble(e, timing ? 'That line couldn’t be spoken. The story still has the words from before.' : 'The voice couldn’t start. Your assistant can help with the setup.')
+    return false
+  } finally { clearTimeout(slow) }
+}
+
+// Once a film is made, offer it until the words change.
+function finish(film) {
+  if (!live) return
+  $('#keep').hidden = false
+  const link = (text, href) => { const a = make('a', 'plain', text); a.href = href; return a }
+  if (!film) {
+    const b = make('button', 'plain', 'Make the film')
+    b.id = 'make'
+    b.onclick = async () => {
+      const mine = words
+      b.disabled = true
+      $('#note').textContent = 'Making the film. You can carry on here.'
+      try {
+        const made = await ask('/film', mine)
+        if (mine === words) { $('#note').textContent = ''; finish(made) }
+      } catch (e) {
+        b.disabled = false
+        if (mine === words) trouble(e, 'The film couldn’t be made. Your words are safe.')
+      }
+    }
+    return $('#keep').replaceChildren(b)
+  }
+  const save = link('Save the film', '/film/' + film), practise = link('Rehearse it', '/rehearse/' + film)
+  practise.target = '_blank'
+  $('#keep').replaceChildren(save, practise)
+}
+
+// Plays from a scene. With `only`, stops when that scene has been heard.
+function play(j, only) {
+  if (!timing) return
+  sound.currentTime = timing[j].start
+  stopAt = only ? timing[j].start + timing[j].seconds - 0.05 : Infinity
+  sound.play().catch(() => {})
+}
+$('#screen').onclick = () => {
+  if (!timing) return
+  if (!sound.paused) return sound.pause()
+  if (sound.ended || sound.currentTime >= timing.at(-1).start + timing.at(-1).seconds - 0.1) sound.currentTime = 0
+  stopAt = Infinity
+  sound.play().catch(() => {})
+}
+sound.onplay = sound.onpause = () => {
+  document.body.classList.toggle('playing', !sound.paused)
+  $('#screen').setAttribute('aria-label', sound.paused ? 'Play' : 'Pause')
+}
+
+async function choose(j, spoken) {
+  sound.pause()
+  const next = words.slice(); next[j] = spoken
+  const ok = await hear(next)
+  if (ok) { writing = false; list(); play(j, true) }
+  return ok
+}
+
+function list(focus) {
+  const rows = story.beats.map((beat, j) => {
+    const row = make('li')
+    if (j !== open) {
+      const line = make('button', 'words')
+      line.setAttribute('aria-expanded', 'false')
+      const parts = timing ? timing[j].lines.map((l) => l.text) : [words[j]]
+      parts.forEach((t, n) => line.append(make('span', '', t), n < parts.length - 1 ? ' ' : ''))
+      line.onclick = () => { open = j; writing = false; if (timing) { sound.pause(); sound.currentTime = timing[j].start; shown = 0.8 } list(true) }
+      row.append(line); return row
+    }
+    const box = make('div', 'choices')
+    const offers = own[j] ? [...beat.options, { label: 'Your words', spoken: own[j] }] : beat.options
+    for (const o of offers) {
+      const b = make('button', 'choice')
+      b.append(make('small', '', o.label), o.spoken)
+      b.setAttribute('aria-pressed', String(o.spoken === words[j]))
+      b.onclick = () => choose(j, o.spoken)
+      box.append(b)
+    }
+    if (writing) {
+      const text = make('textarea'), go = make('button', 'go', 'Hear it')
+      text.value = own[j] || words[j]; text.maxLength = 600
+      text.setAttribute('aria-label', 'Your words')
+      go.onclick = async () => {
+        const mine = text.value.trim().replace(/\s+/g, ' ')
+        if (!mine) return
+        const before = own[j]
+        if (!beat.options.some((o) => o.spoken === mine)) own[j] = mine
+        go.disabled = true
+        if (!(await choose(j, mine))) { own[j] = before; go.disabled = false }
+      }
+      box.append(text, go)
+    }
+    const foot = make('div', 'foot'), done = make('button', 'plain', 'Done')
+    const write = make('button', 'plain', writing ? 'Never mind' : own[j] ? 'Change your words' : 'Use my own words')
+    write.onclick = () => { writing = !writing; list(); if (writing) $('textarea').focus() }
+    done.onclick = () => { open = -1; list() }
+    foot.append(...(live ? [write] : [make('span')]), done); box.append(foot); row.append(box)
+    return row
+  })
+  $('ol').replaceChildren(...rows)
+  if (focus) $('.choice[aria-pressed=true]')?.focus({ preventScroll: true })
+}
+
+function tick() {
+  if (timing) {
+    if (!sound.paused && sound.currentTime >= stopAt) { sound.pause(); stopAt = Infinity; sound.currentTime -= 0.02 }
+    const now = sound.currentTime, j = scene(now), at = now - timing[j].start
+    // Before anything has played, show a moment that says what the scene is.
+    const still = sound.paused && at < 0.05
+    ink.setTransform(1.5, 0, 0, 1.5, 0, 0)
+    const beat = { ...story.beats[j], spoken: words[j] }
+    // A picture that cannot be drawn must not stop the words.
+    try { drawScene(ink, beat, timing[j], still ? timing[j].seconds * shown : Math.min(at, timing[j].seconds)) } catch {}
+    bars.forEach((b, n) => b.style.setProperty('--done', n < j ? '100%' : n > j ? '0%' : 100 * Math.min(1, at / timing[j].seconds) + '%'))
+    ;[...$('ol').children].forEach((row, n) => {
+      const here = n === j && !still
+      row.classList.toggle('now', here)
+      row.querySelectorAll('.words span').forEach((s, m) => {
+        const l = timing[n].lines[m]
+        s.classList.toggle('said', here && !sound.paused && !!l && at >= l.at && at < l.at + l.duration + 0.15)
+      })
+    })
+  }
+  requestAnimationFrame(tick)
+}
+list()
+hear(words).then((ok) => { if (ok) list() })
+tick()
+</script>
+</html>

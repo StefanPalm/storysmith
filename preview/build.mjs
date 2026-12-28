@@ -36,11 +36,12 @@ try {
   await p.context().setOffline(true);
   await p.setContent('<canvas width="1280" height="720"></canvas>');
   await p.addScriptTag({ content: art });
+  await p.addScriptTag({ content: read("preview/draw.js") });
   await p.evaluate(
     ([s, t]) => {
       window.draw = (i, k) => {
         const a = document.querySelector("canvas");
-        illustrate(a.getContext("2d"), s.beats[i], t[i], k / 12);
+        drawScene(a.getContext("2d"), s.beats[i], t[i], k / 12);
         return a.toDataURL("image/jpeg", 0.91).split(",")[1];
       };
     },

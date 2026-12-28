@@ -34,6 +34,11 @@ function illustrate(c, b, k, t) {
     c.roundRect(x, y, w, h, r);
     c.fill();
   }
+  // Words in the picture belong to the sentence that says them.
+  function says(pattern) {
+    const line = k.lines.find((l) => pattern.test(l.text));
+    return line && t >= line.at;
+  }
   function label(v, x, y, size, color = cream, font = "Georgia") {
     c.fillStyle = color;
     c.textAlign = "center";
@@ -69,7 +74,8 @@ function illustrate(c, b, k, t) {
       c.restore();
     }
     label("T U E S D A Y", 640, 143, 23, cream, "Arial");
-    if (t >= (k.lines[1]?.at ?? k.seconds * 0.55)) label("Under a minute each.", 640, 584, 49);
+    if (says(/(under|less than) (a|one) minute/i))
+      label("Under a minute each.", 640, 584, 49);
     c.restore();
     return;
   }
@@ -152,8 +158,14 @@ function illustrate(c, b, k, t) {
   label("Nora", 0, 10, 32, ink);
   path("M58 67 L97 93", null, cream, 12);
   c.restore();
-  const ring =
-    n === 1 ? k.lines.some((l) => t > l.at && t < l.at + 0.52) : false;
+  // Nora called three times, however many sentences say so.
+  const first = k.lines[0].at,
+    end = k.lines.at(-1).at + k.lines.at(-1).duration,
+    rings =
+      k.lines.length === 3
+        ? k.lines.map((l) => l.at)
+        : [0, 1, 2].map((i) => first + ((end - first) * i) / 3),
+    ring = n === 1 && rings.some((r) => t > r && t < r + 0.52);
   c.save();
   c.translate(0, ring ? -6 * Math.abs(Math.sin(t * 35)) : 0);
   c.rotate(ring ? 0.019 * Math.sin(t * 42) : 0);
@@ -201,8 +213,10 @@ function illustrate(c, b, k, t) {
   c.restore();
   c.restore();
   if (n === 2) {
-    label("Under 3 min", 270, 310, 56);
-    if (t >= (k.lines[1]?.at ?? k.seconds * 0.55)) label("All afternoon.", 270, 404, 58, warm);
+    if (says(/(under|less than) (3|three) min/i))
+      label("Under 3 min", 270, 310, 56);
+    if (says(/(all|entire|whole) afternoon/i))
+      label("All afternoon.", 270, 404, 58, warm);
   }
   let shade = c.createRadialGradient(620, 330, 210, 630, 360, 760);
   shade.addColorStop(0, "#03161b00");

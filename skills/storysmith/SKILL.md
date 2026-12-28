@@ -25,6 +25,16 @@ For a new pitch, let the companion challenge your recommendation before presenti
 
 Offer meaningfully different journeys when exploration helps. Show the opening, turning point, close and trade-off in plain language. Recommend one. If the speaker delegates, choose and develop it. If they know what they want, respect that. Never turn rhetorical techniques or renderer choices into an intake form.
 
+## A memory jogger, only when it helps
+
+Most speakers arrive with an idea of what the talk is about. Do the work from there and leave this out. It is not a step in the process.
+
+It is for one situation. The talk is about a person, place or time the speaker knows first-hand, and it could still be given about somebody else because they told you so little. Use it too if they say they are stuck for something to tell, or ask for help remembering. Never use it for a pitch, a report or a subject you can find out about yourself, when they already gave you a detail that carries the talk, or when they are in a hurry or just want it written.
+
+Finish the talk first, from what you have. It must stand on its own, with no gaps to fill and no invented memories. Then add one light sentence after it with up to three small everyday things they might recognize, such as what he always has in his pocket or what she says when something breaks. Fit them to this person. Say that a word or two is plenty and that the talk works as it is.
+
+Offer it once. If they skip it, that is their answer, so don't mention it again. If they give you something, use it and show the new version without asking for more. A suggestion of yours is never a fact until they say so.
+
 ## Why this story?
 
 Keep an optional explanation of one choice that matters to the audience. Connect a particular line and image to the intended change. Give an alternative line, say when you would choose it and name a limit. The speaker can ignore it.

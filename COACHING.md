@@ -16,6 +16,14 @@ If the author wants the number first, put the share of tickets up front, use Mir
 - If the user delegates, choose the strongest supported path and keep working. If they prefer to explore, show alternatives with the same evidence.
 - Challenge overclaims. If asked to say “30% of customers struggled,” explain that the records count tickets. Offer the corrected wording immediately.
 
+## When there is little to go on
+
+Most people know what their talk is about, and the coach takes it from there. Now and then someone writes “It’s my uncle’s seventieth. He’s quiet. He fixes things. I don’t really have any stories.” Write the toast anyway and give it to them. After it, add one line they are free to ignore:
+
+> This works as it is. If you’d like more of him in it, a word or two about any of these would do: what’s always in his pockets, what he says when something’s broken, or the thing he has fixed most often.
+
+That is all. No list of questions, no second round and no reminder. If they answer, the next version has it in. Nothing suggested here goes into the talk unless they say it’s true.
+
 ## The choices worth offering
 
 In *Three calls*, the turn says “Our report says we spent less than three minutes on her problem. Nora spent all afternoon.” The author can also hear “We were quick every time. Nora still spent all afternoon,” which is gentler on the team, or “Under three minutes for us. All afternoon for Nora,” which is more direct. All three are true to the same example. The choice depends on who is in the room, and the author knows that best. If none fits, they type their own.

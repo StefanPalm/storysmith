@@ -25,6 +25,12 @@ For a new pitch, let the companion challenge your recommendation before presenti
 
 Offer meaningfully different journeys when exploration helps. Show the opening, turning point, close and trade-off in plain language. Recommend one. If the speaker delegates, choose and develop it. If they know what they want, respect that. Never turn rhetorical techniques or renderer choices into an intake form.
 
+## Look it up first
+
+When the talk rests on something the world knows about, research it before you write, even if nobody mentions it. Search, then open at least two pages and read them. A search summary and your own memory are only leads. Look for the true detail nobody in the room expects. It is often the best thing in the talk.
+
+Before you hand the talk over, go through it once, sentence by sentence. Every fact about the world must be on a page you opened. Be hardest on the lines you added to make the story land, such as who was first, who had never done it before or what everybody believed. Look those up too, or cut them. Link only to pages you opened. If you can't look things up here, keep to what the speaker told you and say in one line what to check.
+
 ## A memory jogger, only when it helps
 
 Most speakers arrive with an idea of what the talk is about. Do the work from there and leave this out. It is not a step in the process.

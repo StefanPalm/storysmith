@@ -1,0 +1,37 @@
+{
+  "previewSpeed": 0.92,
+  "previewGap": 0.22,
+  "beats": [
+    {
+      "id": "step",
+      "spoken": "My mother kept a little wooden step behind the counter of her bakery.",
+      "pause": 0.55
+    },
+    {
+      "id": "shelf",
+      "spoken": "I thought it was for reaching the top shelf.",
+      "pause": 0.52
+    },
+    {
+      "id": "through",
+      "spoken": "Then one morning, she slid it under the counter, all the way through to my side.",
+      "pause": 0.55
+    },
+    { "id": "rise", "spoken": "I climbed up.", "pause": 0.67 },
+    {
+      "id": "cakes",
+      "spoken": "For the first time, I could see every cake in the shop.",
+      "pause": 1.15
+    },
+    {
+      "id": "today",
+      "spoken": "This morning, I opened the bakery myself.",
+      "pause": 0.66
+    },
+    {
+      "id": "shoes",
+      "spoken": "And there, below the counter, was a little pair of shoes.",
+      "pause": 5.2
+    }
+  ]
+}

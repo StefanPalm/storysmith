@@ -53,6 +53,7 @@ Open this folder in your agent and say “Use StorySmith to coach me.” If skil
 | Check a structured story | Node 18 or later. Run `npm run test:stories` without installing dependencies |
 | Watch the offline example | The [single HTML file](demo/Three-calls.html) in Chrome |
 | Make a narrated sketch of my own | A workspace agent, [preview setup](preview/README.md) and story-specific artwork |
+| Make an animated film | A workspace agent and [the film kit](production/kit/README.md) |
 | Try a PowerPoint export | Choose Deliver in the interactive story above |
 
 The generated media in a developer’s build folder is absent from a fresh clone. Custom rendering and production need additional local tools. Keep working drafts in projects/ and generated files in build/. Both are ignored by Git. Check what is embedded before sharing any exported file.

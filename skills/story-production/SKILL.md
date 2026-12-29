@@ -11,7 +11,7 @@ Read production/README.md in the StorySmith checkout. Validate the project with 
 
 ## Make the picture
 
-For an animated film, read production/kit/README.md and start from the kit, never from an empty scene. production/little-step is a complete example. Copy its structure, not its story, room or people. Another technique, such as Blender or drawn scenes, is fine when it serves the story better or the speaker asks for it. If the checkout or its tools are missing, say what is needed before you begin.
+For an animated film, read production/kit/README.md and start from the kit, never from an empty scene. If the playback had a storyboard, its look, people, places and framings are your starting point. Keep that look, whatever technique it takes. production/little-step is a complete example. Copy its structure, not its story, room or people. Another technique, such as Blender or drawn scenes, is fine when it serves the story better or the speaker asks for it. If the checkout or its tools are missing, say what is needed before you begin.
 
 Work in this order: words and voice timing, a rough version of every shot, staging, acting, light, sound, critics, final render. Look at the whole film at every step. Do not polish a shot whose staging is still wrong.
 
@@ -33,7 +33,7 @@ Build room tone, contact sounds and music in code with production/kit/foley.py. 
 Run two critic rounds as standard. Add a third for work that really matters to the speaker.
 
 1. Render the whole film to a new folder with `--strips`. Give a new agent only production/kit/critic.md, that folder, story.json, timing.json and the film's path for closer looks. Use a critic who has not seen the film, the code or earlier reviews.
-2. Repair every blocker and visible fault without damaging what the critic said works. Leave the approved words alone. Take a problem in the words back to the speaker.
+2. Read the first impression before the faults. Make the one change that would lift it most, even when no single fault asks for it. Repair every blocker and visible fault without damaging what the critic said works. Leave the approved words alone. Take a problem in the words back to the speaker.
 3. Look at every repair yourself. Run `--check` and `--jumps`. Keep a copy of the cut.
 4. Repeat with a different critic.
 

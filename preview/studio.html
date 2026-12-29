@@ -22,6 +22,11 @@ canvas{display:block;width:100%;height:100%}
 #bar{display:flex;gap:5px;margin-top:12px}
 #bar button{flex:1;padding:9px 0}
 #bar i{display:block;height:5px;border-radius:3px;background:linear-gradient(to right,var(--warm) var(--done,0%),#33455a var(--done,0%))}
+#bar.board{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:10px}
+.board button{padding:0}
+.board img{display:block;width:100%;aspect-ratio:16/9;border-radius:4px;background:#152334;opacity:.68;transition:opacity .4s}
+.board .current img,.board button:hover img{opacity:1}
+#bar.board i{height:3px;margin-top:5px}
 h1{margin:0;font:normal 38px/1.1 Georgia;letter-spacing:-.02em}
 #hint{margin:16px 0 8px;color:var(--warm);font-size:14px}
 ol{list-style:none;margin:0;padding:0}
@@ -43,7 +48,8 @@ textarea{display:block;width:100%;min-height:112px;padding:12px 14px;background:
 .go:disabled{opacity:.5}
 #keep{display:flex;gap:22px;min-height:40px;margin-top:4px}
 #note{min-height:22px;margin:4px 0 0;color:var(--quiet);font-size:14px}
-@media(max-width:860px){body{padding:0 16px 32px}main{display:block}#film{top:0;z-index:1;margin-bottom:14px;background:var(--night)}#note{margin:0}.words{font-size:19px}#big{width:64px;height:64px}h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.board img{transition:none}}
+@media(max-width:860px){body{padding:0 16px 32px}main{display:block}#film{top:0;z-index:1;margin-bottom:14px;background:var(--night)}#note{margin:0}.words{font-size:19px}#big{width:64px;height:64px}h1{font-size:32px}#bar.board{gap:6px}}
 </style>
 <header><span>✳</span> StorySmith</header>
 <main>
@@ -66,7 +72,7 @@ textarea{display:block;width:100%;min-height:112px;padding:12px 14px;background:
 const story = /*DATA*/, $ = (s) => document.querySelector(s)
 const sound = new Audio(), ink = $('canvas').getContext('2d')
 const live = !story.ready
-let words = story.words, timing = null, open = -1, writing = false, stopAt = Infinity, asked = 0, shown = 0.39
+let words = story.words, timing = null, open = -1, writing = false, stopAt = Infinity, asked = 0
 // Words typed by the person stay on offer after they try something else.
 const own = story.beats.map((b, j) => b.options.some((o) => o.spoken === words[j]) ? '' : words[j])
 
@@ -74,12 +80,28 @@ $('h1').textContent = story.title
 document.title = story.title + ' · StorySmith'
 const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e }
 
-const bars = story.beats.map((b, j) => {
+// Under the picture: every picture of a storyboard, or one bar for each scene.
+const pictures = typeof board === 'undefined' ? null : board
+let shown = pictures ? 0 : 0.39
+const steps = (pictures || story.beats.map((b) => ({ beat: b.id }))).map((cut, n, all) => {
+  const j = story.beats.findIndex((b) => b.id === cut.beat), nth = all.slice(0, n).filter((x) => x.beat === cut.beat).length
   const button = make('button'), bar = make('i')
-  button.setAttribute('aria-label', 'Play from ' + b.chapter)
-  button.append(bar); button.onclick = () => play(j); $('#bar').append(button)
-  return bar
+  button.setAttribute('aria-label', 'Play from ' + story.beats[j].chapter + (nth ? ', picture ' + (nth + 1) : ''))
+  if (pictures) { const i = make('img'); i.alt = ''; i.src = cut.src; button.append(i) }
+  button.append(bar); $('#bar').append(button)
+  const span = () => {
+    if (!pictures) return [0, timing[j].seconds]
+    const cuts = cutsIn(story.beats[j], timing[j])
+    return [cuts[nth].from, cuts[nth + 1]?.from ?? timing[j].seconds]
+  }
+  button.onclick = () => { play(j); if (timing) sound.currentTime += span()[0] }
+  return { j, button, bar, span }
 })
+if (pictures) {
+  const n = pictures.length
+  $('#bar').className = 'board'
+  $('#bar').style.setProperty('--cols', n > 12 ? 6 : n > 6 ? Math.ceil(n / 2) : Math.max(n, 4))
+}
 
 const scene = (t) => timing ? Math.max(0, timing.findLastIndex((x) => x.start <= t + 0.001)) : 0
 
@@ -184,7 +206,7 @@ function list(focus) {
       line.setAttribute('aria-expanded', 'false')
       const parts = timing ? timing[j].lines.map((l) => l.text) : [words[j]]
       parts.forEach((t, n) => line.append(make('span', '', t), n < parts.length - 1 ? ' ' : ''))
-      line.onclick = () => { open = j; writing = false; if (timing) { sound.pause(); sound.currentTime = timing[j].start; shown = 0.8 } list(true) }
+      line.onclick = () => { open = j; writing = false; if (timing) { sound.pause(); sound.currentTime = timing[j].start; if (!pictures) shown = 0.8 } list(true) }
       row.append(line); return row
     }
     const box = make('div', 'choices')
@@ -231,7 +253,11 @@ function tick() {
     const beat = { ...story.beats[j], spoken: words[j] }
     // A picture that cannot be drawn must not stop the words.
     try { drawScene(ink, beat, timing[j], still ? timing[j].seconds * shown : Math.min(at, timing[j].seconds)) } catch {}
-    bars.forEach((b, n) => b.style.setProperty('--done', n < j ? '100%' : n > j ? '0%' : 100 * Math.min(1, at / timing[j].seconds) + '%'))
+    for (const { j: scene, button, bar, span } of steps) {
+      const [from, to] = span(), done = scene < j ? 1 : scene > j ? 0 : (at - from) / (to - from)
+      bar.style.setProperty('--done', 100 * Math.min(1, Math.max(0, done)) + '%')
+      button.classList.toggle('current', scene === j && at >= from - 0.05 && at < to - 0.05)
+    }
     ;[...$('ol').children].forEach((row, n) => {
       const here = n === j && !still
       row.classList.toggle('now', here)

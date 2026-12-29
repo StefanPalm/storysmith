@@ -3,22 +3,23 @@ const HELP = `node production/kit/render.mjs <film.js> <one of>
   --sheet all.jpg [--every 12]       the whole film at a glance, with time stamps
   --strips <new folder> [--every 6]  larger sheets of 15 frames and a list of shots: what the critic sees
   --stills 0,40,96 --dir <folder>    full-size frames
+  --board <folder> [--only 2,5]      a storyboard made with board.js: one still per cut, board.json and sheet.jpg
   --check                            does a frame look the same when reached out of order?
   --jumps                            does any visible part teleport between two instants?
   --out silent.mp4                   the film, without sound
 Optional: --spp <samples per frame, best as a multiple of 12> --from <frame> --to <frame>
-          --cols <n> --width <px> --variant <text the film reads as window.VARIANT>`;
+          --size 1920x1080 (a board has it already) --cols <n> --width <px> --variant <text the film reads as window.VARIANT>`;
 import http from "node:http";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { spawn, execFileSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { chromium } from "playwright";
+import { finishBoard, still as numbered, tile } from "./tile.mjs";
 
 const FPS = 24;
-const SIZE = { width: 1280, height: 720 };
 const root = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../..",
@@ -27,7 +28,15 @@ const has = (k) => process.argv.includes("--" + k);
 const arg = (k, d) =>
   has(k) ? process.argv[process.argv.indexOf("--" + k) + 1] : d;
 const film = process.argv[2];
-const mode = ["jumps", "check", "strips", "sheet", "stills", "out"].find(has);
+const mode = [
+  "jumps",
+  "check",
+  "strips",
+  "sheet",
+  "stills",
+  "board",
+  "out",
+].find(has);
 const target = mode && !["jumps", "check"].includes(mode) ? arg(mode) : "none";
 if (
   !film ||
@@ -49,9 +58,13 @@ if (
   );
   process.exit(1);
 }
+const size = arg("size", mode === "board" ? "1920x1080" : "1280x720");
+const [width, height] = size.split("x").map(Number);
+if (!(width >= 16 && height >= 16)) throw Error("--size needs 1920x1080");
+const SIZE = { width, height };
 const spp = +arg(
   "spp",
-  { sheet: 12, strips: 24, stills: 24, out: 96 }[mode] || 12,
+  { sheet: 12, strips: 24, stills: 24, board: 120, out: 96 }[mode] || 12,
 );
 if (!(spp >= 1)) throw Error("--spp needs a number");
 
@@ -60,13 +73,14 @@ const bundle = await build({
   bundle: true,
   write: false,
   format: "iife",
+  loader: { ".jpg": "dataurl", ".png": "dataurl" },
   nodePaths: [path.join(root, "node_modules")],
 });
 const js = bundle.outputFiles[0].text;
 
 // The page draws each frame and posts the raw pixels back here.
 let sink;
-const page = `<!doctype html><body style="margin:0;background:#000"><script>window.VARIANT=${JSON.stringify(arg("variant", "")).replace(/</g, "\\u003c")}</script><script src="/film.js"></script>`;
+const page = `<!doctype html><body style="margin:0;background:#000"><script>window.SIZE=${JSON.stringify([width, height])};window.VARIANT=${JSON.stringify(arg("variant", "")).replace(/</g, "\\u003c")}</script><script src="/film.js"></script>`;
 const server = http.createServer((q, r) => {
   if (q.method === "POST") {
     const parts = [];
@@ -142,18 +156,14 @@ async function still(n, dir, scale, label) {
   await f.end();
 }
 async function sheet(file, list, cols) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sheet-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "frames-"));
   for (const n of list)
     await still(n, dir, arg("width", 640), (n / FPS).toFixed(2));
-  const index = path.join(dir, "list.txt");
-  fs.writeFileSync(
-    index,
-    list.map((n) => `file '${name(dir, n)}'\nduration 1`).join("\n"),
+  tile(
+    file,
+    list.map((n) => name(dir, n)),
+    cols,
   );
-  const tile = `tile=${cols}x${Math.ceil(list.length / cols)}:padding=6`;
-  const input = ["-f", "concat", "-safe", "0", "-i", index, "-vf", tile];
-  const output = ["-frames:v", "1", "-q:v", "3", "-update", "1", file];
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...input, ...output]);
   fs.rmSync(dir, { recursive: true });
 }
 const every = (step) => {
@@ -191,6 +201,20 @@ if (mode === "jumps") {
   const dir = arg("dir", ".");
   fs.mkdirSync(dir, { recursive: true });
   for (const n of target.split(",").map(Number)) await still(n, dir);
+} else if (mode === "board") {
+  const cuts = await pg.evaluate("window.board");
+  if (!cuts) throw Error("This film has no storyboard. Make one with board.js");
+  fs.mkdirSync(target, { recursive: true });
+  const only = has("only") && arg("only").split(",").map(Number);
+  for (let i = 0; i < cuts.length; i++) {
+    if (only && !only.includes(i + 1)) continue;
+    const jpg = ["-vf", "vflip,format=yuvj444p", "-frames:v", "1", "-q:v", "2"];
+    const f = ffmpeg([...RAW, ...jpg, path.join(target, numbered(i))]);
+    sink = f.write;
+    await grab(i * FPS + FPS / 2);
+    await f.end();
+  }
+  finishBoard(target, cuts);
 } else if (mode === "sheet") {
   await sheet(target, every(+arg("every", 12)), +arg("cols", 5));
 } else if (mode === "strips") {

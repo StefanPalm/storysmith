@@ -1,18 +1,23 @@
 # The film kit
 
-Start here when making an animated film. Do not begin from a blank scene. Everything is code: pictures, acting, voice timing, music and sound effects. It runs on your own computer and needs no paid service.
+Start here when making an animated film. For the playback, start with [the storyboard](storyboard.md), which can have any look. For 3D, do not begin from a blank scene. Everything is code: pictures, acting, voice timing, music and sound effects. It runs on your own computer and needs no paid service.
 
 You need Node 20 or later, `npm install`, `npx playwright install chromium`, ffmpeg, and [uv](https://docs.astral.sh/uv/) for the sound. [Preview setup](../../preview/README.md) covers the local voice.
 
-| File         | What it gives you                                                                                                                                                                                                                                             |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `kit.js`     | The three.js scene, soft-clay materials and textures (clay, knit, wood, crust), rounded boxes, tapered tubes, hands with fingers, the `Kid` puppet, timing with `M(t, v0, [[start, dur, to, ease]])`                                                          |
-| `cast.js`    | `keeper` (old man, moustache, spectacles), `child`, `mother`, `master`, `apron`, `bag`. Recast with colours, hats, hair and skin. Feet at the origin, facing +z. Adults are about 2.8 tall, children about 2                                                  |
-| `acting.js`  | `base` pose, `attend` (eyes first, the head follows in a small dip, a blink hides the turn), `walk`, `reach` (a hand at a point in the world), `plant` (feet that stay put), `hop`, `place`                                                                   |
-| `stage.js`   | `film({ frames, shots, act, light, grade })`. Every frame averages many samples over the lens, the shutter and the lights, so focus, motion and shadows are soft. Hair and cloth settle afresh at each cut (`lagFrom`). `haze` makes light visible in the air |
-| `foley.py`   | Synthesised steps, wood, cloth, breath, glass, rain, ice, piano, hum, strings and rooms. `Mix` ducks under the voice, prints what is loudest each second and checks that hits land on their cue                                                               |
-| `render.mjs` | Contact sheets, stills, two checks and the finished picture. Run it without arguments for help                                                                                                                                                                |
-| `critic.md`  | The brief for a first-time viewer. See [the critic](#the-critic)                                                                                                                                                                                              |
+| File                   | What it gives you                                                                                                                                                                                                                                             |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `kit.js`               | The three.js scene, soft-clay materials and textures (clay, knit, wood, crust), rounded boxes, tapered tubes, hands with fingers, the `Kid` puppet, timing with `M(t, v0, [[start, dur, to, ease]])`                                                          |
+| `cast.js`              | `keeper` (old man, moustache, spectacles), `child`, `mother`, `master`, `apron`, `bag`. Recast with colours, hats, hair and skin. Feet at the origin, facing +z. Adults are about 2.8 tall, children about 2                                                  |
+| `people.js`            | `person(...)`: believable grown-ups with their own face, hair, glasses, clothes and `jacket`. Six ready `LOOKS` to recast from                                                                                                                                |
+| `poses.js`             | `sit`, `stand`, `hand`, `handAt` (a hand at a point in the room), `cup` (fingers round a mug)                                                                                                                                                                 |
+| `board.js`             | `board(shots, { people })`: one finished still per cut in 3D. See [the 3D film look](look-3d.md)                                                                                                                                                              |
+| `draw.mjs`             | The same for any other look: a web page draws each cut. See [the storyboard](storyboard.md)                                                                                                                                                                   |
+| `limbs.js`, `hands.js` | Real elbows, knees and fingers. `people.js` brings them along. `inHand` places a thing in a hand                                                                                                                                                              |
+| `acting.js`            | `base` pose, `attend` (eyes first, the head follows in a small dip, a blink hides the turn), `walk`, `reach` (a hand at a point in the world), `plant` (feet that stay put), `hop`, `place`                                                                   |
+| `stage.js`             | `film({ frames, shots, act, light, grade })`. Every frame averages many samples over the lens, the shutter and the lights, so focus, motion and shadows are soft. Hair and cloth settle afresh at each cut (`lagFrom`). `haze` makes light visible in the air |
+| `foley.py`             | Synthesised steps, wood, cloth, breath, glass, rain, ice, piano, hum, strings and rooms. `Mix` ducks under the voice, prints what is loudest each second and checks that hits land on their cue                                                               |
+| `render.mjs`           | Contact sheets, stills, storyboards, two checks and the finished picture. Run it without arguments for help                                                                                                                                                   |
+| `critic.md`            | The brief for a first-time viewer. See [the critic](#the-critic). `critic-board.md` is the one for a storyboard                                                                                                                                               |
 
 The worked example is [The Little Step](../little-step/README.md): `film.js` (shots and acting), `set.js` (the place) and `score.py` (sound). Copy its shape, not its story, room or people. The cast is a starting point too: change it until it belongs to this speaker's story.
 
@@ -77,7 +82,7 @@ node production/kit/render.mjs <film.js> --strips build/my-film/round-1
 
 Send the critic [critic.md](critic.md), that folder, `story.json` and `timing.json`, plus the path to `film.js` only so it can render a closer look. Leave out your intentions and what earlier critics said.
 
-1. Repair every `BLOCKER` and `VISIBLE` fault.
+1. Start with the first impression. The one change that would lift it most comes before any small fault. Then repair every `BLOCKER` and `VISIBLE` fault.
 2. Look at each repair yourself. A repair can break something else.
 3. Run `--check` and `--jumps` again and keep a copy of this cut.
 4. Start the next round with a **new** critic and a new folder.

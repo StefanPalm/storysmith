@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import { workbench, revise } from "./studio.mjs";
+import { artwork } from "./art.mjs";
 import fs from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -160,9 +161,44 @@ try {
   assert.equal(await q.locator("#make").count(), 0);
   assert.deepEqual(errors, []);
 
+  // A storyboard shows each picture with its sentence, and all of them in the strip.
+  const folder = resolve("build/studio-test-board");
+  fs.mkdirSync(join(folder, "board"), { recursive: true });
+  fs.writeFileSync(join(folder, "story.json"), before);
+  const cuts = original.beats.map(({ id }) => ({ beat: id, line: 1 }));
+  cuts.splice(1, 0, { beat: cuts[0].beat, line: 2 });
+  const reds = cuts.map((cut, i) => {
+    cut.image = i + ".png";
+    const red = 30 + i * 45;
+    execFileSync("ffmpeg", [
+      ...["-v", "error", "-y", "-f", "lavfi", "-i"],
+      `color=c=0x${red.toString(16)}0000:s=64x36`,
+      ...["-frames:v", "1", join(folder, "board", cut.image)],
+    ]);
+    return red;
+  });
+  const list = join(folder, "board/board.json");
+  fs.writeFileSync(list, JSON.stringify(cuts));
+  const boards = resolve("build/studio-test-board.html");
+  await workbench(join(folder, "story.json")).portable(boards);
+  await q.goto(pathToFileURL(boards).href);
+  assert.equal(await q.locator("#bar img").count(), cuts.length);
+  for (const n of [1, 3]) {
+    await q.locator("#bar button").nth(n).click();
+    await q.waitForSelector(`#bar button:nth-child(${n + 1}).current`);
+    await q.waitForFunction((red) => {
+      const c = document.querySelector("canvas");
+      const seen = c.getContext("2d").getImageData(640, 60, 1, 1).data[0];
+      return Math.abs(seen - red) < 12;
+    }, reds[n]);
+  }
+  assert.deepEqual(errors, []);
+  fs.writeFileSync(list, JSON.stringify(cuts.slice(0, -1)));
+  assert.throws(() => artwork(join(folder, "story.json")), /no picture for/);
+
   assert.equal(fs.readFileSync(source, "utf8"), before);
   console.log(
-    "PASS words beside the picture, offered lines, own words, return, film, rehearsal and single file",
+    "PASS words beside the picture, offered lines, own words, return, film, rehearsal, single file and storyboard",
   );
 } finally {
   await b.close();

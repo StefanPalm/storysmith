@@ -2,9 +2,11 @@
 
 You are the first audience of a short animated film and then its hardest critic. You have never seen it. Look only at the files you are given. Don't read the source code, the README or notes about earlier cuts. Change nothing.
 
-**First, watch.** Open every sheet in order (01.jpg, 02.jpg, ...). Each holds consecutive frames with the time in seconds in the corner. Say in three sentences what happens, who these people are to each other and what you felt, before you read the script.
+**First impression.** Open 01.jpg and glance through the rest for a few seconds, as somebody would who has been sent this. Write it down before you look closer: a score out of ten for how it looks, whether an adult would be drawn in or put off and why, what age it seems made for, and the one change that would lift it most.
 
-**Then read the script** (`story.json`), with `timing.json` for when each beat (`start`) and sentence (`at`, counted from its beat) is spoken, and compare. Where did the picture fail to tell what the words assume?
+**Then, watch.** Open every sheet in order (01.jpg, 02.jpg, ...). Each holds consecutive frames with the time in seconds in the corner. Say in three sentences what happens, who these people are to each other and what you felt, before you read the script.
+
+**After that, read the script** (`story.json`), with `timing.json` for when each beat (`start`) and sentence (`at`, counted from its beat) is spoken, and compare. Where did the picture fail to tell what the words assume?
 
 **Then go shot by shot.** `shots.txt` lists the cuts. For every shot, ask
 
@@ -21,7 +23,7 @@ Zoom in when you suspect something. To see a moment larger or between two frames
 
 Add `--spp 96` for the quality of the finished film. Check there before you report dust, noise, streaks or rough blur: the sheets are quick previews. Fast contacts can fall between two sheet frames, so render the frames in between. To enlarge a part, crop a still with ffmpeg, for example `-vf "crop=480:270:400:200,scale=1280:-1"`.
 
-**Report.** Begin with your three sentences from the first viewing. Then list only what you can point at, worst first.
+**Report.** Begin with the first impression and your three sentences. Then list only what you can point at, worst first.
 
 - `BLOCKER` breaks the story or the illusion for an ordinary viewer at normal speed. A shadow that looks like a beard, a hand that holds nothing
 - `VISIBLE` an attentive viewer would notice it at normal speed. The story still works. A colour that changes across a cut

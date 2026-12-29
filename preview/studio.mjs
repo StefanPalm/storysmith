@@ -9,6 +9,7 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { check } from "../skills/story-architecture/scripts/check.mjs";
 import { packageCalls } from "../launch/package-calls.mjs";
+import { artwork } from "./art.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const calls = join(root, "launch/calls/story.json");
@@ -54,7 +55,7 @@ async function run(cmd, args, env) {
 
 export function workbench(source = calls, art) {
   source = resolve(source);
-  art = resolve(art || join(dirname(source), "visuals.js"));
+  const pictures = () => artwork(source, art);
   const dir = join(root, "build/studio", basename(dirname(source)));
   const saved = join(dir, "words.json");
   fs.mkdirSync(dir, { recursive: true });
@@ -181,7 +182,7 @@ export function workbench(source = calls, art) {
       })),
     };
     return read(join(root, "preview/studio.html"))
-      .replace("/*ART*/", () => read(art).replaceAll("</script", "<\\/script"))
+      .replace("/*ART*/", () => pictures().replaceAll("</script", "<\\/script"))
       .replace("/*DRAW*/", () => read(join(root, "preview/draw.js")))
       .replace("/*DATA*/", () =>
         JSON.stringify(data).replaceAll("<", "\\u003c"),
@@ -210,14 +211,15 @@ export function workbench(source = calls, art) {
   function film(project, words) {
     const draft = keep(project, words);
     const text = JSON.stringify(draft, null, 2) + "\n";
-    const key = hash(text + read(art)).slice(0, 16);
+    const drawn = pictures();
+    const key = hash(text + drawn).slice(0, 16);
     if (!films.has(key)) {
       const job = (async () => {
         const out = join(root, "build", "film-" + key);
         if (!fs.existsSync(join(out, "done"))) {
           fs.mkdirSync(out, { recursive: true });
           fs.writeFileSync(join(out, "story.json"), text);
-          fs.copyFileSync(art, join(out, "visuals.js"));
+          fs.writeFileSync(join(out, "visuals.js"), drawn);
           await run(process.execPath, [
             "preview/build.mjs",
             join(out, "story.json"),

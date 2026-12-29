@@ -3,6 +3,7 @@ import { resolve, dirname, basename } from "node:path";
 import { spawnSync, spawn } from "node:child_process";
 import { once } from "node:events";
 import { chromium } from "playwright";
+import { artwork } from "./art.mjs";
 import { check } from "../skills/story-architecture/scripts/check.mjs";
 const read = (f) => fs.readFileSync(f, "utf8");
 const source = resolve(process.argv[2] || "launch/calls/story.json");
@@ -29,19 +30,23 @@ run("uv", [
   dir,
 ]);
 const clock = JSON.parse(read(dir + "/timing.json"));
-const art = read(process.argv[3] || project + "/visuals.js");
+const art = artwork(source, process.argv[3]);
 const b = await chromium.launch({ channel: "chrome" });
 try {
   const p = await b.newPage();
   await p.context().setOffline(true);
-  await p.setContent('<canvas width="1280" height="720"></canvas>');
+  await p.setContent('<canvas width="1920" height="1080"></canvas>');
   await p.addScriptTag({ content: art });
   await p.addScriptTag({ content: read("preview/draw.js") });
   await p.evaluate(
-    ([s, t]) => {
+    async ([s, t]) => {
+      if (typeof board !== "undefined")
+        await Promise.all(board.map((cut) => cut.img.decode()));
       window.draw = (i, k) => {
         const a = document.querySelector("canvas");
-        drawScene(a.getContext("2d"), s.beats[i], t[i], k / 12);
+        const c = a.getContext("2d");
+        c.setTransform(1.5, 0, 0, 1.5, 0, 0);
+        drawScene(c, s.beats[i], t[i], k / 12);
         return a.toDataURL("image/jpeg", 0.91).split(",")[1];
       };
     },

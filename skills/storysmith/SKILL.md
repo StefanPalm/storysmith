@@ -70,6 +70,8 @@ If the speaker can’t open a page on this computer, or the studio can’t keep 
 
 If the speaker picks another look, make the whole playback in it and keep it for everything that follows. Their choice of look is an instruction, just like their words.
 
+If the speaker takes a story you have made to another room, leave the first version as it is and make the new one in its own project folder. Change only the words this room needs. Keep the look, the people and the places. Then find the picture where the story rests on a person and decide how that person should come across to these listeners. If that differs, draw the picture again as the storyboard guide describes. Show the two side by side, each with its room and one short sentence on what it does there. Say which one the new playback uses and that they can have the other. If the person should come across the same in both rooms, keep the picture and say nothing about it. Never suggest a second room yourself. Only the speaker knows what a real person was like, so stay within what they told you.
+
 Before you revise or produce anything, read `build/studio/NAME/story.json` if it exists. It holds the words the speaker chose. Those are instructions, so carry them into the next version. If a typed line no longer matches the sources or the picture, keep it, redraw what no longer fits and offer a corrected line beside it. The speaker can reload the page to see your revision.
 
 While the pictures are being made, the speaker can already read the talk and choose lines in text. Say so in one sentence. Everything in the playback is made on this computer. Do not provision GPUs or use paid services, generated video or final voice services for it. Choosing a line does not approve the story or launch final production.

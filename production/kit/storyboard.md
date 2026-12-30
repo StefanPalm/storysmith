@@ -69,3 +69,13 @@ That writes the pictures and `sheet.jpg`. Make 3D film with [its own guide](look
 7. Play the single file and check that each picture lands with its sentence.
 
 `projects/NAME/board` always holds the look the speaker has now. If they choose another sheet, draw every cut in that look and write it there. Reloading the playback shows it.
+
+## The same story in another room
+
+When a finished story goes to other listeners, most pictures can stay. Copy them. Redraw those where the words changed, and the one where the story rests on a person if these listeners need to meet that person differently.
+
+1. Keep the place, the moment, what the person is doing, the framing and the light. Change only the person: how they stand, what the hands do, where they look and the face. Put it in the whole body. A new mouth alone will not be seen.
+2. Name the difference in one plain word for each room before you draw, such as "alone" and "steady". Both must be true to the same words and to what the speaker said about the person. Somebody real is never made more frightened, careless or guilty than the speaker told it.
+3. If the picture comes back later in the story, check that the later one still answers it.
+4. The copied pictures have had their critic. Send a new critic only the pictures you drew, and never repair a copied one unless something in it is wrong for this room.
+5. Put the first picture and the new one side by side in one image, `projects/NEW/two-rooms.jpg`, the first room to the left. Look at it small. If you can't tell which is which without the names, draw the new one again. Nothing but the person's bearing may differ. If a repair changed hair, clothes or anything else, draw the first room's picture again with the same repair for this image, and leave the first project alone.
